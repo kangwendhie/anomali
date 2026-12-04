@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283a83">
+  <meta name="description" content="MediaLab TP 1.2: aplikasi galeri kegiatan sekolah untuk praktik integrasi gambar, audio, dan video menggunakan HTML5, CSS, dan JavaScript.">
+  <title>MediaLab | Galeri Multimedia Sekolah • TP 1.2</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+ <symbol id="ic-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><circle cx="8.5" cy="8.5" r="1.4"/><path d="m3 17 5.5-5 4.2 4 2.5-2.5 5.8 5.8"/></symbol>
+ <symbol id="ic-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 7l12-2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+ <symbol id="ic-video" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></symbol>
+ <symbol id="ic-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+ <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-2a5.5 5.5 0 0 1 11 0v2M16 5.5a3 3 0 0 1 0 5.8M17.5 14a5 5 0 0 1 3 4.6V20"/></symbol>
+ <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
+ <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 5c3-1.5 6-1.5 8 .5 2-2 5-2 8-.5v14c-3-1.5-6-1.5-8 .5-2-2-5-2-8-.5zM12 5.5v14"/></symbol>
+ <symbol id="ic-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+ <symbol id="ic-checklist" viewBox="0 0 24 24"><path d="m3 7 2 2 4-4M12 7h9M3 17l2 2 4-4M12 17h9"/></symbol>
+ <symbol id="ic-upload" viewBox="0 0 24 24"><path d="M12 17V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+ <symbol id="ic-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="ic-heart" viewBox="0 0 24 24"><path d="M20.8 8.7c0 4.3-8.8 10-8.8 10s-8.8-5.7-8.8-10a5.1 5.1 0 0 1 8.8-3.4 5.1 5.1 0 0 1 8.8 3.4z"/></symbol>
+ <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="ic-edit" viewBox="0 0 24 24"><path d="m4 16 11-11 4 4L8 20H4zM13 7l4 4"/></symbol>
+ <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 4h6M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+ <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+ <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+ <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3z"/></symbol>
+ <symbol id="ic-code" viewBox="0 0 24 24"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></symbol>
+ <symbol id="ic-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v7M12 7h.01"/></symbol>
+ <symbol id="ic-spark" viewBox="0 0 24 24"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol>
+ <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></symbol>
+ <symbol id="ic-sliders" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none"/><circle cx="16" cy="17" r="2.5" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="ic-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6zM14 2v6h5M9 13h7M9 17h7"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#galeri" id="brandLink" class="brand" aria-label="MediaLab, kembali ke Galeri">
+      <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#ic-play"></use></svg></span>
+      <span class="brand-name">media<span>lab.</span><small>Galeri Multimedia Sekolah</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="Menu utama">
+      <button type="button" class="nav-link active" data-nav="galeri" aria-current="page"><svg class="icon"><use href="#ic-grid"></use></svg> Galeri</button>
+      <button type="button" class="nav-link" data-nav="kelompok"><svg class="icon"><use href="#ic-users"></use></svg> Anggota Kelompok</button>
+      <button type="button" class="nav-link" data-nav="pengujian"><svg class="icon"><use href="#ic-checklist"></use></svg> Checklist Uji</button>
+    </nav>
+    <button type="button" id="headerAdd" class="button button-primary header-upload"><svg class="icon"><use href="#ic-plus"></use></svg><span>Tambah Media</span></button>
+  </div>
+</header>
+
+<main class="container app-main">
+  <section id="view-galeri" class="app-view" aria-labelledby="hero-title">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> PROYEK PRAKTIK KELAS XII RPL <span class="eyebrow-split">·</span> TP 1.2</div>
+        <h1 id="hero-title">Satu tempat untuk<br><em>cerita sekolah.</em></h1>
+        <p>Satukan gambar, audio, dan video dalam aplikasi multimedia yang interaktif. Jelajahi contoh, lalu tambahkan karya kelompokmu sendiri.</p>
+        <div class="hero-actions">
+          <button type="button" class="button button-white" id="heroAdd"><svg class="icon"><use href="#ic-plus"></use></svg> Tambah Koleksi <svg class="icon icon-sm"><use href="#ic-arrow"></use></svg></button>
+          <button type="button" class="hero-text-button" data-jump="kelompok">Lihat anggota kelompok <svg class="icon"><use href="#ic-arrow"></use></svg></button>
+        </div>
+        <div class="hero-meta"><svg class="icon"><use href="#ic-clock"></use></svg> 36 JP · 6 Pertemuan <span class="hero-meta-dot">•</span> HTML5, CSS & JavaScript</div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-art-circle circle-one"></div><div class="hero-art-circle circle-two"></div>
+        <div class="art-card art-card-back"><img src="assets/images/ekstrakurikuler.svg" alt=""></div>
+        <div class="art-card art-card-main"><img src="assets/images/praktik-rpl.svg" alt=""><span class="art-float"><svg class="icon"><use href="#ic-image"></use></svg> Karya siswa</span></div>
+        <div class="art-card art-card-small"><img src="assets/images/pameran-karya.svg" alt=""></div>
+        <div class="art-video-pill"><span><svg class="icon"><use href="#ic-play"></use></svg></span> Video dokumentasi</div>
+      </div>
+    </div>
+
+    <div class="stats" aria-label="Statistik koleksi">
+      <div class="stat"><span class="stat-icon stat-all"><svg class="icon"><use href="#ic-grid"></use></svg></span><span><strong id="countAll">5</strong><small>Total koleksi</small></span></div>
+      <div class="stat"><span class="stat-icon stat-image"><svg class="icon"><use href="#ic-image"></use></svg></span><span><strong id="countImage">3</strong><small>Gambar</small></span></div>
+      <div class="stat"><span class="stat-icon stat-audio"><svg class="icon"><use href="#ic-music"></use></svg></span><span><strong id="countAudio">1</strong><small>Audio</small></span></div>
+      <div class="stat"><span class="stat-icon stat-video"><svg class="icon"><use href="#ic-video"></use></svg></span><span><strong id="countVideo">1</strong><small>Video</small></span></div>
+    </div>
+
+    <div class="section-heading" id="koleksi">
+      <div><div class="overline">JELAJAHI MEDIA</div><h2>Koleksi multimedia <span class="subtle" id="visibleCount">(5)</span></h2><p>Temukan inspirasi dari setiap kegiatan dan karya sekolah.</p></div>
+      <button type="button" id="resetAll" class="button button-quiet"><svg class="icon"><use href="#ic-sliders"></use></svg> Atur ulang filter</button>
+    </div>
+    <div class="toolbar">
+      <div class="filter-tabs" role="group" aria-label="Filter jenis media">
+        <button type="button" class="tab active" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="tab" data-filter="gambar" aria-pressed="false"><svg class="icon"><use href="#ic-image"></use></svg> Gambar</button>
+        <button type="button" class="tab" data-filter="audio" aria-pressed="false"><svg class="icon"><use href="#ic-music"></use></svg> Audio</button>
+        <button type="button" class="tab" data-filter="video" aria-pressed="false"><svg class="icon"><use href="#ic-video"></use></svg> Video</button>
+        <button type="button" class="tab" data-filter="favorit" aria-pressed="false"><svg class="icon"><use href="#ic-heart"></use></svg> Favorit</button>
+      </div>
+      <div class="toolbar-right"><label class="search-field"><svg class="icon"><use href="#ic-search"></use></svg><span class="sr-only">Cari media</span><input type="search" id="searchInput" placeholder="Cari karya, kegiatan..." autocomplete="off"></label><label class="sr-only" for="sortSelect">Urutkan koleksi</label><select id="sortSelect" class="sort-select"><option value="terbaru">Terbaru</option><option value="judul">Judul A–Z</option><option value="jenis">Jenis media</option></select></div>
+    </div>
+    <div id="mediaGrid" class="media-grid" aria-live="polite"></div>
+    <div id="emptyState" class="empty-state" hidden><span class="empty-icon"><svg class="icon"><use href="#ic-search"></use></svg></span><h3>Tidak ada media yang cocok</h3><p>Coba kata kunci atau filter yang berbeda. Kamu juga bisa menambahkan karya baru.</p><button type="button" class="button button-primary" id="emptyAdd"><svg class="icon"><use href="#ic-plus"></use></svg> Tambah media</button></div>
+    <div class="bottom-tip"><span class="tip-icon"><svg class="icon"><use href="#ic-spark"></use></svg></span><p><strong>Tips praktik TP 1.2:</strong> Pastikan setiap gambar memiliki teks alternatif, audio dan video menyediakan kontrol pemutaran, serta media dapat diakses melalui jalur berkas yang benar.</p><button type="button" data-jump="pengujian">Buka checklist <svg class="icon"><use href="#ic-arrow"></use></svg></button></div>
+  </section>
+
+  <section id="view-kelompok" class="app-view" aria-labelledby="groupTitle" hidden>
+    <div class="inner-hero group-hero">
+      <span class="inner-icon"><svg class="icon"><use href="#ic-users"></use></svg></span>
+      <div class="overline">IDENTITAS PROYEK MULTIMEDIA</div>
+      <h1 id="groupTitle">Daftar anggota kelompok</h1>
+      <p>Catat anggota yang mengerjakan proyek Galeri Multimedia Sekolah TP 1.2. Isi data kelompok, kemudian tambahkan nama siswa dan pembagian tugasnya.</p>
+    </div>
+
+    <section class="group-panel" aria-labelledby="identityTitle">
+      <div class="group-panel-heading"><div><div class="overline">INFORMASI KELOMPOK</div><h2 id="identityTitle">Identitas kelompok</h2><p>Identitas ini akan tercantum pada daftar anggota dan laporan pengujian.</p></div><span class="group-accent"><svg class="icon"><use href="#ic-folder"></use></svg></span></div>
+      <form id="groupForm" class="group-form">
+        <label class="form-field"><span>Nama kelompok</span><input id="groupName" type="text" maxlength="65" required placeholder="Contoh: Kelompok 1" autocomplete="off"></label>
+        <label class="form-field"><span>Kelas</span><input id="groupClass" type="text" maxlength="45" required placeholder="Contoh: XII RPL" autocomplete="off"></label>
+        <button type="submit" class="button button-primary"><svg class="icon"><use href="#ic-check"></use></svg> Simpan identitas</button>
+      </form>
+    </section>
+
+    <section class="group-members-section" aria-labelledby="membersTitle">
+      <div class="section-heading group-list-heading"><div><div class="overline">TIM PENGERJA PROYEK</div><h2 id="membersTitle">Daftar siswa <span class="subtle" id="memberCount">(0 anggota)</span></h2><p>Setiap anggota dapat memiliki peran berbeda pada proyek gambar, audio, atau video.</p></div><button type="button" id="addMember" class="button button-primary"><svg class="icon"><use href="#ic-plus"></use></svg> Tambah Anggota</button></div>
+      <div id="memberList" class="member-grid" aria-live="polite"></div>
+      <div id="membersEmpty" class="group-empty" hidden><span class="group-empty-icon"><svg class="icon"><use href="#ic-users"></use></svg></span><h3>Belum ada nama siswa</h3><p>Tambahkan nama siswa agar daftar anggota kelompok proyek multimedia dapat ditampilkan di sini.</p><button type="button" id="emptyMemberAdd" class="button button-primary"><svg class="icon"><use href="#ic-plus"></use></svg> Tambah siswa pertama</button></div>
+    </section>
+    <div class="group-bottom"><span class="group-bottom-icon"><svg class="icon"><use href="#ic-info"></use></svg></span><div><strong>Disimpan di perangkat ini</strong><p>Nama kelompok dan daftar anggota tersimpan di browser, bukan dikirim ke server. Gunakan tombol ekspor untuk menyimpan salinannya.</p></div><button type="button" id="exportMembers" class="button button-quiet"><svg class="icon"><use href="#ic-download"></use></svg> Ekspor daftar .txt</button></div>
+  </section>
+
+  <section id="view-pengujian" class="app-view" aria-labelledby="testTitle" hidden>
+    <div class="inner-hero test-hero"><span class="inner-icon"><svg class="icon"><use href="#ic-checklist"></use></svg></span><div class="overline">PENGUJIAN MULTIMEDIA</div><h1 id="testTitle">Periksa sebelum dikumpulkan</h1><p>Centang setiap pengujian setelah mencobanya secara langsung pada aplikasi. Checklist ini tersimpan di browser perangkatmu.</p></div>
+    <div class="test-summary"><div><strong id="testCount">0 dari 6</strong><span>pengujian selesai</span></div><div class="progress-track" role="progressbar" aria-label="Progres pengujian" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div><span class="progress-label" id="progressPercent">0%</span></div>
+    <div id="testList" class="test-list"></div>
+    <div class="test-footer"><div class="test-footer-description"><svg class="icon"><use href="#ic-info"></use></svg><span>Checklist merupakan catatan pengujian mandiri, bukan pengganti penilaian guru.</span></div><div class="test-actions"><button type="button" class="button button-quiet" id="resetTests">Ulangi checklist</button><button type="button" class="button button-primary" id="exportTests"><svg class="icon"><use href="#ic-download"></use></svg> Unduh laporan .txt</button></div></div>
+  </section>
+</main>
+
+<footer class="footer"><div class="container footer-inner"><span><strong>medialab.</strong> Aplikasi contoh untuk TP 1.2 · PTGM XII RPL</span><span>SMK Bhakti Persada Kendal · 2026/2027</span></div></footer>
+
+<dialog id="mediaDialog" class="modal" aria-labelledby="mediaModalTitle"><div class="modal-top"><div><div class="overline">KELOLA KOLEKSI</div><h2 id="mediaModalTitle">Tambah Media Baru</h2></div><button type="button" class="icon-button" data-close="mediaDialog" aria-label="Tutup formulir"><svg class="icon"><use href="#ic-x"></use></svg></button></div>
+ <form id="mediaForm" class="media-form">
+  <div class="dropzone" id="dropzone"><span class="drop-icon"><svg class="icon"><use href="#ic-upload"></use></svg></span><strong id="dropTitle">Klik atau tarik file ke sini</strong><span>Gambar JPG/PNG/WebP/SVG/GIF, audio MP3/WAV/OGG, video MP4/WebM</span><small>Ukuran maksimum 50 MB per file. File disimpan hanya di browser ini.</small><input id="fileInput" type="file" accept="image/*,audio/*,video/mp4,video/webm,.mp3,.wav,.ogg,.m4a,.mp4,.webm" aria-label="Pilih file multimedia"></div>
+  <div class="field-row"><label class="form-field"><span>Judul media <b>*</b></span><input id="mediaTitle" name="title" required maxlength="85" placeholder="Contoh: Praktik RPL di laboratorium"></label><label class="form-field"><span>Jenis</span><input id="mediaType" readonly value="Otomatis dari file" aria-label="Jenis file terdeteksi otomatis"></label></div>
+  <label class="form-field"><span>Deskripsi singkat</span><textarea id="mediaDescription" rows="2" maxlength="350" placeholder="Ceritakan isi media atau kegiatan..." ></textarea></label>
+  <div class="field-row"><label class="form-field"><span>Teks alternatif / keterangan</span><input id="mediaAlt" maxlength="180" placeholder="Deskripsi gambar untuk aksesibilitas"></label><label class="form-field"><span>Sumber / pembuat</span><input id="mediaSource" maxlength="100" placeholder="Contoh: Dokumentasi kelompok 1"></label></div>
+  <label class="form-field"><span>Tag (pisahkan dengan koma)</span><input id="mediaTags" maxlength="120" placeholder="RPL, kegiatan sekolah, proyek"></label>
+  <div class="form-feedback" id="formFeedback" role="alert" hidden></div>
+  <div class="modal-bottom"><button type="button" class="button button-quiet" data-close="mediaDialog">Batal</button><button type="submit" class="button button-primary" id="saveMedia"><svg class="icon"><use href="#ic-check"></use></svg> Simpan media</button></div>
+ </form>
+</dialog>
+
+<dialog id="memberDialog" class="modal member-dialog" aria-labelledby="memberDialogTitle">
+  <div class="modal-top"><div><div class="overline">DATA SISWA KELOMPOK</div><h2 id="memberDialogTitle">Tambah Anggota Kelompok</h2></div><button type="button" class="icon-button" data-close="memberDialog" aria-label="Tutup formulir anggota"><svg class="icon"><use href="#ic-x"></use></svg></button></div>
+  <form id="memberForm" class="media-form">
+    <label class="form-field"><span>Nama lengkap siswa <b>*</b></span><input type="text" id="memberName" name="memberName" maxlength="100" required autocomplete="off" placeholder="Masukkan nama lengkap siswa"></label>
+    <div class="field-row">
+      <label class="form-field"><span>No. absen (opsional)</span><input type="number" id="memberNumber" min="1" max="60" inputmode="numeric" placeholder="Contoh: 12"></label>
+      <label class="form-field"><span>Peran dalam kelompok</span><select id="memberRole" class="form-select"><option value="Ketua Kelompok">Ketua Kelompok</option><option value="Anggota">Anggota</option><option value="Desainer Gambar">Desainer Gambar</option><option value="Editor Audio">Editor Audio</option><option value="Editor Video">Editor Video</option><option value="Pengembang Aplikasi">Pengembang Aplikasi</option><option value="Penguji & Dokumentator">Penguji &amp; Dokumentator</option></select></label>
+    </div>
+    <div id="memberFeedback" class="form-feedback" role="alert" hidden></div>
+    <div class="modal-bottom"><button type="button" class="button button-quiet" data-close="memberDialog">Batal</button><button type="submit" class="button button-primary"><svg class="icon"><use href="#ic-check"></use></svg> Simpan anggota</button></div>
+  </form>
+</dialog>
+
+<dialog id="previewDialog" class="modal preview-dialog" aria-labelledby="previewTitle"><div class="modal-top preview-top"><div><div class="overline">PRATINJAU KOLEKSI</div><h2 id="previewTitle">Pratinjau media</h2></div><button type="button" class="icon-button" data-close="previewDialog" aria-label="Tutup pratinjau"><svg class="icon"><use href="#ic-x"></use></svg></button></div><div id="previewMedia" class="preview-media"></div><div class="preview-details"><div class="preview-meta" id="previewMeta"></div><p id="previewDesc"></p><div class="preview-tags" id="previewTags"></div><div class="preview-actions"><button type="button" class="button button-quiet" id="previewFavorite"><svg class="icon"><use href="#ic-heart"></use></svg> Favorit</button><a id="previewDownload" class="button button-primary" download><svg class="icon"><use href="#ic-download"></use></svg> Simpan berkas</a></div></div></dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js" defer></script>
+</body>
+</html>
